@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test API</title>
+</head>
+<body>
+
+<button onclick="testLogin()">Test Login</button>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzAy-8fe3e-552n00jgxF7yhXx5hvozQLd6XSDHlYu9vyh7E3DMUXZT_R4Xsx0eJdfH/execY";
+
+async function testLogin() {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "loginStudent",
+      sbd: "01",
+      password: "1234"
+    })
+  });
+
+  const data = await res.json();
+  console.log(data);
+  alert(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>
